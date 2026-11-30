@@ -1335,3 +1335,105 @@ place();requestAnimationFrame(function(){place();requestAnimationFrame(function(
 var k=0,iv=setInterval(function(){unhide();run();vus();place();if(++k>20)clearInterval(iv)},500);return true}
 var n=0;(function t(){if(!go()&&++n<400)setTimeout(t,50)})();
 })();
+
+
+/* ===================================================================
+TEST : MOT DE PASSE SOUS L'ÉPISODE 1 (version sombre, page ADN)
+Bloc affiché sous la vidéo de l'épisode 1 tant que le membre n'a pas créé
+son mot de passe (= pas encore dans le groupe « Mot de passe créé », qui
+donne accès à la page 5069078). Test : ajouter ?se_pwd=1 à l'URL.
+=================================================================== */
+(function () {
+var EP1 = "5064334", PAGE_OK = "", PAGE_GROUPE = "", KEY = "se_welcome_pwd_ok_v2";
+if (!new RegExp("[?&]idpage=" + EP1 + "(&|$)").test(window.location.search)) return;
+var force = /[?&]se_pwd=1/.test(window.location.search);
+if (!force) {
+try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+}
+var CSS =
+'#se-ep1-pwd{margin:8px 0 28px;padding:22px 24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,114,31,.45);border-radius:14px;font-family:Lato,"Segoe UI",Helvetica,Arial,sans-serif;box-sizing:border-box;display:flex;gap:18px;align-items:center;flex-wrap:wrap}' +
+'#se-ep1-pwd .se-p-txt{flex:1 1 300px;min-width:0}' +
+'#se-ep1-pwd .se-p-form{flex:1 1 380px;min-width:0}' +
+'#se-ep1-pwd .se-p-t{font-size:18px;font-weight:900;color:#fff;margin:0 0 4px}' +
+'#se-ep1-pwd .se-p-s{font-size:14px;color:rgba(255,255,255,.7);margin:0;line-height:1.5}' +
+'#se-ep1-pwd .se-p-line{display:flex;gap:8px;align-items:stretch}' +
+'#se-ep1-pwd .se-p-row{position:relative;flex:1;min-width:0}' +
+'#se-ep1-pwd input{width:100%;box-sizing:border-box;padding:12px 44px 12px 14px;border:1.5px solid rgba(255,255,255,.25);border-radius:10px;font-size:15px;font-family:inherit;background:rgba(0,0,0,.35);color:#fff!important;outline:none}' +
+'#se-ep1-pwd input::placeholder{color:rgba(255,255,255,.45)}' +
+'#se-ep1-pwd input:focus{border-color:#ff721f;box-shadow:0 0 0 4px rgba(255,114,31,.2)}' +
+'#se-ep1-pwd input.se-p-saved{border-color:#22A45D;background:rgba(34,164,93,.12)}' +
+'#se-ep1-pwd .se-p-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;color:rgba(255,255,255,.6);cursor:pointer;padding:8px;line-height:0}' +
+'#se-ep1-pwd .se-p-ok{flex-shrink:0;border:0;border-radius:10px;padding:0 20px;min-height:46px;font-size:14px;font-weight:900;font-family:inherit;color:#fff;background:#ff721f;cursor:pointer}' +
+'#se-ep1-pwd .se-p-ok:disabled{opacity:.7;cursor:default}#se-ep1-pwd .se-p-ok.se-p-done{background:#22A45D;opacity:1}' +
+'#se-ep1-pwd .se-p-hint{font-size:12px;color:rgba(255,255,255,.5);margin-top:6px}' +
+'#se-ep1-pwd .se-p-msg{font-size:13px;min-height:18px;margin-top:4px;color:rgba(255,255,255,.75)}' +
+'#se-ep1-pwd .se-p-msg.err{color:#ff8a7a}#se-ep1-pwd .se-p-msg.ok{color:#5fd68f;font-weight:700}' +
+'@media (max-width:600px){#se-ep1-pwd{padding:18px}#se-ep1-pwd .se-p-line{flex-direction:column}#se-ep1-pwd .se-p-ok{min-height:44px}}';
+var EYE = "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>";
+var EYE_OFF = "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 3l18 18'/><path d='M10.6 6.1A10.6 10.6 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 6.6A17 17 0 0 0 2 12s3.5 6 10 6a9.8 9.8 0 0 0 5.4-1.6'/><path d='M9.9 9.9a3 3 0 0 0 4.2 4.2'/></svg>";
+
+function aDejaMdp() { return !!PAGE_GROUPE && !!document.querySelector('a[href*="idpage=' + PAGE_GROUPE + '"]'); }
+
+function poser() {
+if (document.getElementById("se-ep1-pwd")) return true;
+var com = document.querySelector('.sea-com') || document.querySelector('.box-masonry:has(.comments)');
+if (!com || !com.parentNode) return false;
+if (!force && aDejaMdp()) { try { localStorage.setItem(KEY, "1"); } catch (e) {} return true; }
+if (!document.getElementById("se-ep1-pwd-css")) { var st = document.createElement("style"); st.id = "se-ep1-pwd-css"; st.textContent = CSS; document.head.appendChild(st); }
+var box = document.createElement("div");
+box.id = "se-ep1-pwd";
+box.innerHTML =
+'<div class="se-p-txt"><div class="se-p-t">&#128273; Cr&eacute;e ton mot de passe</div>' +
+'<div class="se-p-s">Pour retrouver Nicolas et ta progression quand tu veux, m&ecirc;me depuis un autre appareil.</div></div>' +
+'<div class="se-p-form"><div class="se-p-line"><div class="se-p-row"><input type="password" id="se-p-in" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ton mot de passe" autocomplete="new-password" aria-label="Ton mot de passe"><button type="button" class="se-p-eye" aria-label="Afficher le mot de passe">' + EYE + '</button></div>' +
+'<button type="button" class="se-p-ok">Valider</button></div>' +
+'<div class="se-p-hint">8 caract&egrave;res minimum</div>' +
+'<div class="se-p-msg" aria-live="polite"></div></div>';
+com.parentNode.insertBefore(box, com);
+
+var pIn = box.querySelector("#se-p-in"), pMsg = box.querySelector(".se-p-msg"), pBtn = box.querySelector(".se-p-ok");
+box.querySelector(".se-p-eye").addEventListener("click", function () {
+var montrer = pIn.type === "password"; pIn.type = montrer ? "text" : "password"; this.innerHTML = montrer ? EYE_OFF : EYE;
+});
+function pErr(t) { pMsg.className = "se-p-msg err"; pMsg.innerHTML = t; }
+function enregistrer() {
+var a = pIn.value;
+if (a.length < 8) { pErr("Ton mot de passe doit faire au moins 8 caract&egrave;res."); pIn.focus(); return; }
+pBtn.disabled = true; pBtn.textContent = "..."; pMsg.className = "se-p-msg"; pMsg.innerHTML = "Enregistrement&hellip;";
+fetch("/formation/profil/password/", { credentials: "include" })
+.then(function (r) { return r.text(); })
+.then(function (h) {
+var d = new DOMParser().parseFromString(h, "text/html");
+var f = d.querySelector('input[name="password1"]'); f = f && f.form;
+if (!f) throw new Error("form");
+var fd = new FormData();
+Array.prototype.forEach.call(f.querySelectorAll('input[type="hidden"]'), function (x) { fd.append(x.name, x.value); });
+fd.set("password1", a); fd.set("password2", a);
+return fetch(f.getAttribute("action") || "/formation/profil/password/", { method: "POST", body: fd, credentials: "include" });
+})
+.then(function (r) { return r.text(); })
+.then(function (h) {
+var d = new DOMParser().parseFromString(h, "text/html");
+var bad = d.querySelector(".alert-danger, .alert-error, .has-error .help-block");
+if (bad && bad.textContent.trim()) { var e = new Error("refus"); e.txt = bad.textContent.trim(); throw e; }
+try { localStorage.setItem(KEY, "1"); } catch (e) {}
+// visite de la page « Validation mot de passe » : la règle LearnyBox met le membre dans le groupe « Mot de passe créé »
+if (PAGE_OK) try { var fr = document.createElement("iframe"); fr.style.display = "none"; fr.src = "/formation/formation/93888/?idmodule=906922&idpage=" + PAGE_OK; document.body.appendChild(fr); } catch (e) {}
+pIn.readOnly = true; pIn.classList.add("se-p-saved");
+pBtn.innerHTML = "&#10003;"; pBtn.classList.add("se-p-done");
+pMsg.className = "se-p-msg ok"; pMsg.innerHTML = "&#10003; Mot de passe enregistr&eacute;&nbsp;! Tu pourras te connecter avec ton adresse mail et ce mot de passe.";
+})
+.catch(function (e) {
+pBtn.disabled = false; pBtn.textContent = "Valider";
+if (e && e.message === "refus") pErr(e.txt);
+else pErr("Oups, &ccedil;a n&rsquo;a pas march&eacute;. R&eacute;essaie dans un instant.");
+});
+}
+pBtn.addEventListener("click", enregistrer);
+pIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); enregistrer(); } });
+return true;
+}
+function go() { if (!poser()) { [300, 1000, 2500, 5000].forEach(function (t) { setTimeout(poser, t); }); } }
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+/*                FIN TEST MOT DE PASSE SOUS L'ÉPISODE 1                */
