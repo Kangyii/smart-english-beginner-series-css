@@ -1231,6 +1231,7 @@ var CSS='body:has(#sep-head) #formation{overflow:visible!important}body:has(#sep
 '#sea-nav,#sea-tabs{display:none!important}'+
 '.sea-desc{display:none!important}#sep-about>p.sea-dup{display:none!important}'+
 '#sea-info{grid-column:1;grid-row:2;position:relative;z-index:2;margin:30px 0 0;max-width:860px}#sea-info small{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#FFB48A;margin:0 0 6px}#sea-info h3{font-size:30px!important;font-weight:800!important;line-height:1.15!important;color:#fff!important;margin:0 0 10px!important}#sea-info p{font-size:16px;line-height:1.6;color:rgba(255,255,255,.82);margin:0!important}@media(max-width:991px){#sea-info{margin:18px 0 0!important}#sea-info h3{font-size:22px!important}#sea-info p{font-size:14px}}'+
+'#sep-head{display:none!important}'+
 '#sep-head{grid-row:4;margin:64px 0 0!important;padding:20px 24px!important;background:#fff;border:1px solid #FFE1CF;border-radius:16px;box-shadow:0 8px 26px rgba(122,42,6,.06)}'+
 'body:has(#sep-head) #sep-about{grid-row:5!important;margin:28px 0 0!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:auto!important}'+
 'body:has(#sep-head) #sep-car{grid-column:1!important;grid-row:3!important;position:relative!important;z-index:2;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;margin:26px 0 0!important}'+
