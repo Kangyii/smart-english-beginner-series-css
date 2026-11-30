@@ -1253,16 +1253,18 @@ var CSS='body:has(#sep-head) #formation{overflow:visible!important}body:has(#sep
 '#sea-next .nx-c{display:block;font-size:13px;opacity:.8}#sea-next .nx-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.2);margin:8px 0 10px;overflow:hidden}#sea-next .nx-bar u{display:block;height:100%;width:0;background:#FF721F;transition:width 10s linear}'+
 '#sea-next .nx-bt{display:flex;gap:8px;flex-wrap:wrap}#sea-next button{border:0;border-radius:8px;padding:8px 12px;font:700 13px/1 inherit;cursor:pointer}#sea-next .nx-go{background:#FF721F;color:#fff}#sea-next .nx-x{background:rgba(255,255,255,.12);color:#fff}'+
 '@media(max-width:991px){#sea-next{right:12px;bottom:56px;padding:10px}#sea-next .nx-th{display:none}}'+
+'body:has(#sep-head) .s2-stage>#sea-info{position:absolute!important;left:0;top:0;right:0;margin:0!important;max-width:none!important;z-index:9;padding:40px 48px 140px!important;box-sizing:border-box;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,0))!important;pointer-events:none;transition:opacity .35s;text-shadow:0 2px 12px rgba(0,0,0,.45)}.s2-stage>#sea-info>*{max-width:640px}'+
+'.s2-stage.sea-run>#sea-info,.s2-stage:has(.s2-layer.on,.s2-ov.on,.s2-end.on)>#sea-info{opacity:0!important}.s2-stage:not(.sea-run):has(>#sea-info) .sea-pt{opacity:0!important}'+
 'body:has(#sep-head) .s2-stage:not(:has(>.s2-start)) .s2-bar{z-index:10!important}.s2-stage.sea-run>#sep-car{opacity:0;pointer-events:none}.s2-stage.sea-run>#sep-car *{pointer-events:none!important}'+
 '@media(max-width:991px){#sep-car .tr{display:flex!important;flex-direction:row!important;gap:12px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;padding-bottom:4px!important;scrollbar-width:none}#sep-car .tr::-webkit-scrollbar{display:none}#sep-car .tr>a.c{flex:0 0 62%!important;scroll-snap-align:start}body:has(#sep-head) .sequence .s2{margin-top:0!important}#sep-car{margin-top:18px!important}#sep-head{margin-top:32px!important;padding:16px!important}.sea-desc{font-size:14px}}';
 function q(s,r){return(r||document).querySelector(s)}
 var band=null;
 function place(){var s2=q('.sequence .s2'),car=q('#sep-car'),inf=q('#sea-info');if(!s2||!band)return;var y=scrollY||document.documentElement.scrollTop||0,vw=document.documentElement.clientWidth,mob=vw<992,st=q('.s2-stage',s2);
-if(car&&st){if(!mob&&car.parentNode!==st)st.appendChild(car);else if(mob&&car.parentNode===st){var sq0=q('.sequence');if(sq0)sq0.appendChild(car)}}
+[car,inf].forEach(function(e){if(e&&st){if(!mob&&e.parentNode!==st)st.appendChild(e);else if(mob&&e.parentNode===st){var sq0=q('.sequence');if(sq0)sq0.appendChild(e)}}});
 var h=q('.line:has(.se-navbar-inner)'),hb=h?h.getBoundingClientRect().bottom+y:0;
 var sq=q('.sequence'),pl=sq?sq.getBoundingClientRect().left:0,t0=s2.getBoundingClientRect().top+y,hh=h?h.getBoundingClientRect().height:0,w=mob?vw:Math.min(vw,Math.max(480,Math.round((innerHeight-hh-Math.max(0,t0-hb)-130)*16/9)));
 s2.style.setProperty('width',w+'px','important');s2.style.setProperty('margin-left',Math.round((vw-w)/2-pl)+'px','important');
-var r=s2.getBoundingClientRect(),top=hb>0?hb:Math.max(0,r.top+y-16),cb=r.bottom+y;[inf,car&&car.parentNode!==st?car:null].forEach(function(e){if(e){var b=e.getBoundingClientRect().bottom+y;if(b>cb)cb=b}});var pad=mob?22:40;
+var r=s2.getBoundingClientRect(),top=hb>0?hb:Math.max(0,r.top+y-16),cb=r.bottom+y;[inf&&inf.parentNode!==st?inf:null,car&&car.parentNode!==st?car:null].forEach(function(e){if(e){var b=e.getBoundingClientRect().bottom+y;if(b>cb)cb=b}});var pad=mob?22:40;
 band.style.top=top+'px';band.style.height=(cb+pad-top)+'px'}
 function run(){var st=q('.sequence .s2 .s2-stage'),v=q('.sequence .s2 video');if(!st||!v||v.dataset.seaRun)return;v.dataset.seaRun='1';var u=function(){st.classList.toggle('sea-run',!v.paused&&!v.ended)};['play','playing','pause','ended','emptied'].forEach(function(e){v.addEventListener(e,u)});u()}
 function desc(){var hd=q('#sep-head'),p=q('#sep-about>p'),car=q('#sep-car');if(!hd||!p||!car||q('#sea-info'))return;var d=document.createElement('p');d.className='sea-desc';d.textContent=p.textContent;hd.appendChild(d);p.classList.add('sea-dup');
