@@ -1351,7 +1351,7 @@ if (!force) {
 try { if (localStorage.getItem(KEY)) return; } catch (e) {}
 }
 var CSS =
-'#se-ep1-pwd{margin:8px 0 28px;padding:22px 24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,114,31,.45);border-radius:14px;font-family:Lato,"Segoe UI",Helvetica,Arial,sans-serif;box-sizing:border-box;display:flex;gap:18px;align-items:center;flex-wrap:wrap}' +
+'#se-ep1-pwd{position:relative;z-index:2;margin:36px 0 28px;padding:22px 24px;background:#221611;border:1px solid rgba(255,114,31,.45);border-radius:14px;font-family:Lato,"Segoe UI",Helvetica,Arial,sans-serif;box-sizing:border-box;display:flex;gap:18px;align-items:center;flex-wrap:wrap}' +
 '#se-ep1-pwd .se-p-txt{flex:1 1 300px;min-width:0}' +
 '#se-ep1-pwd .se-p-form{flex:1 1 380px;min-width:0}' +
 '#se-ep1-pwd .se-p-t{font-size:18px;font-weight:900;color:#fff;margin:0 0 4px}' +
@@ -1368,6 +1368,10 @@ var CSS =
 '#se-ep1-pwd .se-p-hint{font-size:12px;color:rgba(255,255,255,.5);margin-top:6px}' +
 '#se-ep1-pwd .se-p-msg{font-size:13px;min-height:18px;margin-top:4px;color:rgba(255,255,255,.75)}' +
 '#se-ep1-pwd .se-p-msg.err{color:#ff8a7a}#se-ep1-pwd .se-p-msg.ok{color:#5fd68f;font-weight:700}' +
+'.s2-stage>#se-ep1-pwd{position:absolute;right:40px;bottom:48px;z-index:14;margin:0;width:min(400px,42%);padding:18px 20px;flex-direction:column;align-items:stretch;gap:12px;background:rgba(20,10,5,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,114,31,.6);box-shadow:0 12px 40px rgba(0,0,0,.45);transition:opacity .35s}' +
+'.s2-stage>#se-ep1-pwd .se-p-txt,.s2-stage>#se-ep1-pwd .se-p-form{flex:none}' +
+'.s2-stage>#se-ep1-pwd .se-p-t{font-size:17px}.s2-stage>#se-ep1-pwd .se-p-s{font-size:13px}' +
+'.s2-stage:not(:has(>.s2-start))>#se-ep1-pwd:not(.se-p-keep),.s2-stage:has(.s2-layer.on,.s2-ov.on,.s2-end.on)>#se-ep1-pwd{opacity:0;pointer-events:none}' +
 '@media (max-width:600px){#se-ep1-pwd{padding:18px}#se-ep1-pwd .se-p-line{flex-direction:column}#se-ep1-pwd .se-p-ok{min-height:44px}}';
 var EYE = "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>";
 var EYE_OFF = "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 3l18 18'/><path d='M10.6 6.1A10.6 10.6 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 6.6A17 17 0 0 0 2 12s3.5 6 10 6a9.8 9.8 0 0 0 5.4-1.6'/><path d='M9.9 9.9a3 3 0 0 0 4.2 4.2'/></svg>";
@@ -1390,6 +1394,18 @@ box.innerHTML =
 '<div class="se-p-hint">8 caract&egrave;res minimum</div>' +
 '<div class="se-p-msg" aria-live="polite"></div></div>';
 com.parentNode.insertBefore(box, com);
+// sur ordi : l'encart est incrusté dans la vidéo (en bas à droite, avant le lancement) ; sur mobile : sous la vidéo
+function caser() {
+var st = document.querySelector('.sequence .s2 .s2-stage'), c2 = document.querySelector('.sea-com') || com;
+var ordi = document.documentElement.clientWidth >= 992;
+if (ordi && st) { if (box.parentNode !== st) st.appendChild(box); }
+else if (c2 && c2.parentNode && box.nextSibling !== c2) c2.parentNode.insertBefore(box, c2);
+}
+caser(); addEventListener('resize', caser);
+var nC = 0, iC = setInterval(function () { caser(); if (++nC > 20) clearInterval(iC); }, 500);
+// pendant la saisie, l'encart reste visible même si la vidéo a été lancée
+box.addEventListener('focusin', function () { box.classList.add('se-p-keep'); });
+box.addEventListener('focusout', function () { setTimeout(function () { if (box.contains(document.activeElement)) return; var p = box.querySelector('#se-p-in'); if (!p.value || p.readOnly) box.classList.remove('se-p-keep'); }, 300); });
 
 var pIn = box.querySelector("#se-p-in"), pMsg = box.querySelector(".se-p-msg"), pBtn = box.querySelector(".se-p-ok");
 box.querySelector(".se-p-eye").addEventListener("click", function () {
@@ -1437,3 +1453,19 @@ function go() { if (!poser()) { [300, 1000, 2500, 5000].forEach(function (t) { s
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
 /*                FIN TEST MOT DE PASSE SOUS L'ÉPISODE 1                */
+
+/* ===== TEST : fin de la vidéo = page marquée « Terminé » dans LearnyBox (met à jour la progression %) ===== */
+(function () {
+function marquer() {
+var f = document.querySelector('.progression-confirm-form');
+if (!f || f.getAttribute('data-sea-done')) return;
+var vis = f.querySelector('.progression-confirm-button.se-visible');
+// déjà terminé (bouton vert « Terminé ») : on ne renvoie rien, le formulaire LearnyBox bascule l'état
+if (!vis || vis.classList.contains('btn-success')) { f.setAttribute('data-sea-done', '1'); return; }
+f.setAttribute('data-sea-done', '1');
+if (window.jQuery) jQuery(f).trigger('submit'); else vis.click();
+var a = document.querySelector('#sep-car .tr>a.c.cur'); if (a) a.classList.add('sea-vu');
+}
+document.addEventListener('ended', function (e) { if (e.target && e.target.closest && e.target.closest('.s2')) marquer(); }, true);
+})();
+/* ===== FIN TEST fin de vidéo = Terminé ===== */
