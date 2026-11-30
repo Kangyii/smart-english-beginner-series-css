@@ -1469,3 +1469,29 @@ var a = document.querySelector('#sep-car .tr>a.c.cur'); if (a) a.classList.add('
 document.addEventListener('ended', function (e) { if (e.target && e.target.closest && e.target.closest('.s2')) marquer(); }, true);
 })();
 /* ===== FIN TEST fin de vidéo = Terminé ===== */
+
+
+/* ===== TEST : vignettes épisodes façon Top 10 (grands numéros : orange plein = vu, contour = à voir) + coche verte sur les épisodes terminés ===== */
+(function () {
+var P = '#sep-car#sep-car ';
+var css =
+P + '.tr>a.c{position:relative;padding-left:44px!important}' +
+P + '.tr>a.c>.sea-num{display:block;position:absolute;left:-4px;top:-2px;font:900 104px/1 "Bebas Neue",Impact,"Arial Black",sans-serif;font-style:normal;letter-spacing:-6px;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.55);z-index:0;pointer-events:none}' +
+P + '.tr>a.c .th{position:relative;z-index:1;box-shadow:-10px 0 24px rgba(0,0,0,.55)}' +
+P + '.tr>a.c.cur>.sea-num{-webkit-text-stroke:3px #ff721f}' +
+P + '.tr>a.c.sea-vu>.sea-num{color:#ff721f;-webkit-text-stroke:0}' +
+P + '.tr>a.c.sea-vu .th::before{content:"\\2713"!important;display:flex!important;position:absolute!important;top:8px!important;right:8px!important;left:auto!important;bottom:auto!important;width:28px!important;height:28px!important;padding:0!important;margin:0!important;border-radius:50%!important;background:#22A45D!important;color:#fff!important;font:900 15px/1 Lato,sans-serif!important;letter-spacing:0!important;text-transform:none!important;align-items:center!important;justify-content:center!important;box-shadow:0 2px 8px rgba(0,0,0,.45)!important;z-index:3!important;opacity:1!important}' +
+'@media (max-width:991px){' + P + '.tr>a.c{padding-left:30px!important}' + P + '.tr>a.c>.sea-num{font-size:72px;letter-spacing:-4px;-webkit-text-stroke-width:2px}}';
+var st = document.createElement('style'); st.id = 'sea-num-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
+function num() {
+var cs = document.querySelectorAll('#sep-car .tr>a.c');
+Array.prototype.forEach.call(cs, function (a, i) {
+if (a.querySelector(':scope>.sea-num')) return;
+var b = a.querySelector('.th>b'), n = (b && b.textContent.trim()) || String(i + 1);
+var x = document.createElement('i'); x.className = 'sea-num'; x.textContent = n; a.insertBefore(x, a.firstChild);
+});
+return cs.length > 0;
+}
+var k = 0, iv = setInterval(function () { num(); if (++k > 40) clearInterval(iv); }, 250);
+})();
+/* ===== FIN TEST vignettes Top 10 ===== */
