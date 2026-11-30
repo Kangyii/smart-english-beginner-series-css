@@ -1285,21 +1285,24 @@ function sendAvis(row){var c=cfg();if(!c||!c.endpoint)return;var l={};try{l=c.le
 var d=Object.assign({date:new Date().toISOString(),session:sid,video:c.titre,video_id:c.id,eleve:l.nom||'',email:l.email||'',page:location.pathname+location.search,juste:'',premier_essai:''},row),body=JSON.stringify(d);
 try{if(navigator.sendBeacon&&navigator.sendBeacon(c.endpoint,new Blob([body],{type:'text/plain;charset=utf-8'})))return}catch(e){}try{fetch(c.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})}catch(e){}}
 function rated(){try{return !!localStorage.getItem(rkey())}catch(e){return false}}
-function rate(){if(rb||box)return;if(rated()){show();return}var n=0;rb=document.createElement('div');rb.id='sea-rate';
-rb.innerHTML='<small>Ton avis</small><b>Qu’as-tu pensé de cet épisode ?</b><div class="rt-st">'+[1,2,3,4,5].map(function(i){return '<button type="button" data-n="'+i+'" aria-label="'+i+' étoile'+(i>1?'s':'')+'">★</button>'}).join('')+'</div><textarea placeholder="Un commentaire ? (facultatif)" rows="2"></textarea><div class="rt-bar"><u></u></div><div class="rt-bt"><button class="rt-go" type="button" disabled>Envoyer</button><button class="rt-x" type="button">Passer</button></div>';
+function rate(){if(rb)return;show();if(rated())return;var n=0;rb=document.createElement('div');rb.id='sea-rate';
+rb.innerHTML='<small>Ton avis</small><b>Qu’as-tu pensé de cet épisode ?</b><div class="rt-st">'+[1,2,3,4,5].map(function(i){return '<button type="button" data-n="'+i+'" aria-label="'+i+' étoile'+(i>1?'s':'')+'">★</button>'}).join('')+'</div><textarea placeholder="Un commentaire ? (facultatif)" rows="2"></textarea><div class="rt-bt"><button class="rt-go" type="button" disabled>Envoyer</button><button class="rt-x" type="button">Passer</button></div>';
 rb.addEventListener('click',function(e){e.stopPropagation()});rb.addEventListener('keydown',function(e){e.stopPropagation()});
-var bs=rb.querySelectorAll('.rt-st button'),go=q('.rt-go',rb),ta=q('textarea',rb);
+var bs=rb.querySelectorAll('.rt-st button'),go=q('.rt-go',rb),ta=q('textarea',rb),held=false;
 function paint(k){[].forEach.call(bs,function(b,i){b.classList.toggle('on',i<k)})}
+function pos(){if(rb)rb.style.bottom=box?(Math.round(box.getBoundingClientRect().height)+100)+'px':''}
+function restart(){if(rb){rb.remove();rb=null}if(held){if(box){box.remove();box=null}show()}}
+var hold=function(){if(held)return;held=true;if(tm){clearInterval(tm);tm=null}if(box){var c=q('.nx-c',box),u=q('.nx-bar u',box);if(c)c.textContent='En pause pendant ton avis';if(u){var w=getComputedStyle(u).width;u.style.transition='none';u.style.width=w}}};
+rb.addEventListener('pointerdown',hold);rb.addEventListener('input',hold);rb.addEventListener('focusin',hold);
 [].forEach.call(bs,function(b){b.onmouseenter=function(){paint(+b.dataset.n)};b.onmouseleave=function(){paint(n)};b.onclick=function(){n=+b.dataset.n;paint(n);go.disabled=false}});
 go.onclick=function(){if(!n)return;sendAvis({interactivite:'avis',type:'note',question:'Note de l’épisode (sur 5)',reponse:n});var txt=(ta.value||'').trim();if(txt)sendAvis({interactivite:'avis',type:'commentaire',question:'Commentaire sur l’épisode',reponse:txt.slice(0,2000)});
-try{localStorage.setItem(rkey(),String(n))}catch(e){}rb.innerHTML='<b>Merci pour ton avis !</b>';setTimeout(function(){if(rb){rb.remove();rb=null}show()},1200)};
-q('.rt-x',rb).onclick=function(){clearTimeout(rid);rb.remove();rb=null;show()};st.appendChild(rb);var bar=q('.rt-bar u',rb);setTimeout(function(){if(bar)bar.style.width='100%'},30);
-rid=setTimeout(function(){if(rb){rb.remove();rb=null;show()}},12000);var hold=function(){clearTimeout(rid);var bb=q('.rt-bar',rb);if(bb)bb.remove()};rb.addEventListener('pointerdown',hold);rb.addEventListener('input',hold);rb.addEventListener('focusin',hold)}
+try{localStorage.setItem(rkey(),String(n))}catch(e){}rb.innerHTML='<b>Merci pour ton avis !</b>';setTimeout(restart,1200)};
+q('.rt-x',rb).onclick=restart;st.appendChild(rb);pos()}
 function show(){if(box)return;var n=nextEp();if(!n)return;var href=n.getAttribute('href'),th=q('.th',n),m=q('.m',n),t=q('.t',n);
 box=document.createElement('div');box.id='sea-next';box.innerHTML='<div class="nx-th"></div><div class="nx-tx"><small>Épisode suivant</small><b></b><span class="nx-c">Lecture dans <i>10</i> s</span><div class="nx-bar"><u></u></div><div class="nx-bt"><button class="nx-go" type="button">▶ Regarder maintenant</button><button class="nx-x" type="button">Annuler</button></div></div>';
 q('.nx-th',box).style.backgroundImage=th?th.style.backgroundImage:'';q('b',box).textContent=(m?(m.textContent.match(/[ÉE]pisode\s*\d+/i)||[''])[0]+' · ':'')+(t?t.textContent.trim():'');
 box.addEventListener('click',function(e){e.stopPropagation()});var go=function(){stop();location.href=href.split('#')[0]+'#sea-auto'};
-q('.nx-go',box).onclick=go;q('.nx-x',box).onclick=stop;st.appendChild(box);var s=10,i=q('i',box),u=q('u',box);setTimeout(function(){u.style.width='100%'},30);
+q('.nx-go',box).onclick=go;q('.nx-x',box).onclick=function(){if(tm){clearInterval(tm);tm=null}if(box){box.remove();box=null}if(rb)rb.style.bottom=''};st.appendChild(box);var s=10,i=q('i',box),u=q('u',box);setTimeout(function(){u.style.width='100%'},30);
 tm=setInterval(function(){s--;i.textContent=Math.max(0,s);if(s<=0)go()},1000)}
 new MutationObserver(function(){if(end.classList.contains('on'))rate();else stop()}).observe(end,{attributes:true,attributeFilter:['class']});
 if(v){v.addEventListener('ended',function(){if(!q('.s2-ov.on,.s2-layer.on',st))rate()});v.addEventListener('play',stop)}
