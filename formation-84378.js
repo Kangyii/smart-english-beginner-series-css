@@ -1750,3 +1750,16 @@ P + ' .tr>a.c.sea-vu .th::before{width:18px!important;height:18px!important;top:
 (document.head || document.documentElement).appendChild(st);
 })();
 /* ===== FIN rangée compacte ===== */
+
+/* ===== PLEIN ÉCRAN TÉLÉPHONE : titres des épisodes remis (sur une ligne) ===== */
+(function () {
+var P = 'body:has(#sep-head) .s2-stage:is(.fs,.pfs)>#sep-car';
+var st = document.createElement('style'); st.id = 'sea-tt-css';
+st.textContent = '@media (max-width:991px),(max-height:500px){' +
+P + '{padding-bottom:42px!important}' +
+P + ' .tr>a.c{width:clamp(92px,13vw,120px)!important}' +
+P + ' .tr>a.c .m{margin-top:3px!important;line-height:1.2!important}' +
+P + ' .tr>a.c .t{display:block!important;font-size:11px!important;line-height:1.25!important;margin-top:1px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;-webkit-line-clamp:unset!important}}';
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN titres plein écran ===== */
