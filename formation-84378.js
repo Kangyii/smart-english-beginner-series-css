@@ -966,7 +966,7 @@ var CSS =
 '#se-ep1-pwd .se-p-hint{font-size:12px;color:rgba(255,255,255,.5);margin-top:6px}' +
 '#se-ep1-pwd .se-p-msg{font-size:13px;min-height:18px;margin-top:4px;color:rgba(255,255,255,.75)}' +
 '#se-ep1-pwd .se-p-msg.err{color:#ff8a7a}#se-ep1-pwd .se-p-msg.ok{color:#5fd68f;font-weight:700}' +
-'.s2-stage>#se-ep1-pwd{position:absolute;right:40px;bottom:48px;z-index:14;margin:0;width:min(400px,42%);padding:18px 20px;flex-direction:column;align-items:stretch;gap:12px;background:rgba(20,10,5,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,114,31,.6);box-shadow:0 12px 40px rgba(0,0,0,.45);transition:opacity .35s}' +
+'.s2-stage>#se-ep1-pwd{position:absolute;left:40px;top:50%;transform:translateY(-50%);z-index:14;margin:0;width:min(400px,42%);padding:18px 20px;flex-direction:column;align-items:stretch;gap:12px;background:rgba(20,10,5,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,114,31,.6);box-shadow:0 12px 40px rgba(0,0,0,.45);transition:opacity .35s}' +
 '.s2-stage>#se-ep1-pwd .se-p-txt,.s2-stage>#se-ep1-pwd .se-p-form{flex:none}' +
 '.s2-stage>#se-ep1-pwd .se-p-t{font-size:17px}.s2-stage>#se-ep1-pwd .se-p-s{font-size:13px}' +
 '.s2-stage:not(:has(>.s2-start))>#se-ep1-pwd:not(.se-p-keep),.s2-stage:has(.s2-layer.on,.s2-ov.on,.s2-end.on)>#se-ep1-pwd{opacity:0;pointer-events:none}' +
@@ -992,7 +992,7 @@ box.innerHTML =
 '<div class="se-p-hint">8 caract&egrave;res minimum</div>' +
 '<div class="se-p-msg" aria-live="polite"></div></div>';
 com.parentNode.insertBefore(box, com);
-// sur ordi : l'encart est incrusté dans la vidéo (en bas à droite, avant le lancement) ; sur mobile : sous la vidéo
+// sur ordi : l'encart est incrusté dans la vidéo (à gauche, centré verticalement, avant le lancement) ; sur mobile : sous la vidéo
 function caser() {
 var st = document.querySelector('.sequence .s2 .s2-stage'), c2 = document.querySelector('.sea-com') || com;
 var ordi = document.documentElement.clientWidth >= 992;
