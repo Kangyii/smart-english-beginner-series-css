@@ -1734,3 +1734,19 @@ st.textContent = '.s2-stage:has(>#sep-car)>#sea-mcar{display:none!important}' +
 (document.head || document.documentElement).appendChild(st);
 })();
 /* ===== FIN UNE SEULE RANGÉE ===== */
+
+/* ===== PLEIN ÉCRAN TÉLÉPHONE : rangée d'épisodes compacte (le bouton play reste visible) ===== */
+(function () {
+var P = 'body:has(#sep-head) .s2-stage:is(.fs,.pfs)>#sep-car';
+var st = document.createElement('style'); st.id = 'sea-sm-css';
+st.textContent = '@media (max-width:991px),(max-height:500px){' +
+P + '{padding:10px 18px 48px!important;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.8) 35%)!important}' +
+P + ' .sea-h2,' + P + '>.hd,' + P + ' .tr>a.c .t{display:none!important}' +
+P + ' .tr{gap:10px!important}' +
+P + ' .tr>a.c{width:clamp(92px,13vw,128px)!important;padding-left:22px!important}' +
+P + ' .tr>a.c>.sea-num{font-size:46px!important;letter-spacing:-3px!important;-webkit-text-stroke-width:2px!important;top:0!important;left:-2px!important}' +
+P + ' .tr>a.c .m{font-size:11px!important;margin-top:4px!important}' +
+P + ' .tr>a.c.sea-vu .th::before{width:18px!important;height:18px!important;top:4px!important;right:4px!important;font-size:10px!important}}';
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN rangée compacte ===== */
