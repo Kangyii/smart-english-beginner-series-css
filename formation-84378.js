@@ -1701,3 +1701,11 @@ function plan() { clearTimeout(t); t = setTimeout(sweep, 120); }
 var obs = null, k = 0, iv = setInterval(function () { sweep(); var c = document.querySelector('.sea-com'); if (c && !obs && window.MutationObserver) { obs = new MutationObserver(plan); obs.observe(c, { childList: true, subtree: true }); } if (++k > 20) clearInterval(iv); }, 500);
 })();
 /* ===== FIN PLEIN ÉCRAN ===== */
+
+/* ===== MOBILE : bande « Épisodes » sur pause seulement quand le téléphone est à l'horizontale ===== */
+(function () {
+var st = document.createElement('style'); st.id = 'sea-land-css';
+st.textContent = '@media (max-width:991px) and (orientation:portrait){#sea-mcar{display:none!important}}';
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN MOBILE horizontale ===== */
