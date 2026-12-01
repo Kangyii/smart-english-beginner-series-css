@@ -1455,7 +1455,7 @@ var CSS='body:has(#sep-head) #formation{overflow:visible!important}body:has(#sep
 '@media(max-width:991px){#sep-car .tr{display:flex!important;flex-direction:row!important;gap:12px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;padding-bottom:4px!important;scrollbar-width:none}#sep-car .tr::-webkit-scrollbar{display:none}#sep-car .tr>a.c{flex:0 0 62%!important;scroll-snap-align:start}body:has(#sep-head) .sequence .s2{margin-top:0!important}#sep-car{margin-top:18px!important}#sep-head{margin-top:32px!important;padding:16px!important}.sea-desc{font-size:14px}}';
 function q(s,r){return(r||document).querySelector(s)}
 var band=null;
-function place(){var s2=q('.sequence .s2'),car=q('#sep-car'),inf=q('#sea-info');if(!s2||!band)return;var y=scrollY||document.documentElement.scrollTop||0,vw=document.documentElement.clientWidth,mob=vw<992,st=q('.s2-stage',s2);
+function place(){var s2=q('.sequence .s2'),car=q('#sep-car'),inf=q('#sea-info');if(!s2||!band)return;var y=scrollY||document.documentElement.scrollTop||0,vw=document.documentElement.clientWidth,st=q('.s2-stage',s2),mob=vw<992&&!(st&&st.matches('.fs,.pfs'));
 var lrn=q('#sea-learn');[car,inf,lrn].forEach(function(e){if(e&&st){if(!mob&&e.parentNode!==st)st.appendChild(e);else if(mob&&e.parentNode===st){var sq0=q('.sequence');if(sq0)sq0.appendChild(e)}}});
 var h=q('.line:has(.se-navbar-inner)'),hb=h?h.getBoundingClientRect().bottom+y:0;
 var sq=q('.sequence'),pl=sq?sq.getBoundingClientRect().left:0,t0=s2.getBoundingClientRect().top+y,hh=h?h.getBoundingClientRect().height:0,w=mob?vw:Math.min(vw,Math.max(480,Math.round((innerHeight-hh-Math.max(0,t0-hb)-130)*16/9)));
@@ -1508,7 +1508,7 @@ var st=document.createElement('style');st.id='sea3-css';st.textContent=CSS;docum
 var old=q('#sea2-css');if(old)old.remove();
 car.addEventListener('click',function(e){e.stopPropagation()});unhide();desc();run();autoNext();arrows();if(!q('.sea-h2',car)){var h2=document.createElement('h2');h2.className='sea-h2';h2.textContent='Épisodes';car.insertBefore(h2,q('.tr',car))}
 band=document.createElement('div');band.id='sea-cine';var cur=q('#sep-car .tr>a.c.cur .th'),img=cur?cur.style.backgroundImage:'';band.innerHTML='<i style="background-image:'+img.replace(/"/g,"'")+'"></i><b></b>';document.body.appendChild(band);
-place();requestAnimationFrame(function(){place();requestAnimationFrame(function(){document.documentElement.classList.add('sea-ready')})});addEventListener('resize',function(){unhide();place()});addEventListener('load',place);if(window.ResizeObserver)new ResizeObserver(place).observe(document.body);
+place();requestAnimationFrame(function(){place();requestAnimationFrame(function(){document.documentElement.classList.add('sea-ready')})});addEventListener('resize',function(){unhide();place()});['fullscreenchange','webkitfullscreenchange'].forEach(function(n){document.addEventListener(n,function(){setTimeout(place,60);setTimeout(place,400)})});document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('.b-fs')){setTimeout(place,80);setTimeout(place,400)}},true);addEventListener('load',place);if(window.ResizeObserver)new ResizeObserver(place).observe(document.body);
 var k=0,iv=setInterval(function(){unhide();run();vus();place();if(++k>20)clearInterval(iv)},500);return true}
 var n=0;(function t(){if(!go()&&++n<400)setTimeout(t,50)})();
 })();
@@ -1709,3 +1709,19 @@ st.textContent = '@media (max-width:991px) and (orientation:portrait){#sea-mcar{
 (document.head || document.documentElement).appendChild(st);
 })();
 /* ===== FIN MOBILE horizontale ===== */
+
+/* ===== PLEIN ÉCRAN SUR TÉLÉPHONE : même design que sur ordi (ajustement de taille) ===== */
+(function () {
+var st = document.createElement('style'); st.id = 'sea-fsm-css';
+st.textContent = '@media (max-width:991px){' +
+'body:has(#sep-head) .s2-stage:is(.fs,.pfs)>#sep-car{padding:44px 28px 58px!important}' +
+'.s2-stage:is(.fs,.pfs)>#sep-car .tr{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none}' +
+'.s2-stage:is(.fs,.pfs)>#sep-car .tr::-webkit-scrollbar{display:none}' +
+'.s2-stage:is(.fs,.pfs)>#sep-car .tr>a.c{flex:0 0 auto!important;width:clamp(150px,22vw,230px)!important}' +
+'.s2-stage:is(.fs,.pfs)>#sep-car .tr>a.c>.sea-num{font-size:74px!important;letter-spacing:-4px!important}' +
+'.s2-stage:is(.fs,.pfs)>#sep-car .tr>a.c{padding-left:32px!important}' +
+'.s2-stage:is(.fs,.pfs)>#sea-info{padding:18px 28px!important}.s2-stage:is(.fs,.pfs)>#sea-info p{display:none}}' +
+'@media (max-width:991px) and (orientation:portrait){.s2-stage:is(.fs,.pfs)>#sep-car{display:none!important}}';
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN PLEIN ÉCRAN TÉLÉPHONE ===== */
