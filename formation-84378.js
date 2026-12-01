@@ -997,8 +997,8 @@ com.parentNode.insertBefore(box, com);
 function caser() {
 var st = document.querySelector('.sequence .s2 .s2-stage'), c2 = document.querySelector('.sea-com') || com;
 var ordi = document.documentElement.clientWidth >= 992, inf = document.getElementById('sea-info');
-if (ordi && st) { if (box.parentNode !== st) st.appendChild(box); }
-else if (inf && inf.parentNode !== st) { if (inf.firstChild !== box) inf.insertBefore(box, inf.firstChild); } // mobile : juste sous la vidéo
+if (ordi && st && st.getBoundingClientRect().height >= 620) { if (box.parentNode !== st) st.appendChild(box); } // assez de hauteur : dans la vidéo, sinon sous la vidéo
+else if (!ordi && inf && inf.parentNode !== st) { if (inf.firstChild !== box) inf.insertBefore(box, inf.firstChild); } // mobile : juste sous la vidéo
 else if (c2 && c2.parentNode && box.nextSibling !== c2) c2.parentNode.insertBefore(box, c2);
 }
 caser(); addEventListener('resize', caser);
