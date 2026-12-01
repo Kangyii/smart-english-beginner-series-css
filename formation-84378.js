@@ -1725,3 +1725,12 @@ st.textContent = '@media (max-width:991px){' +
 (document.head || document.documentElement).appendChild(st);
 })();
 /* ===== FIN PLEIN ÉCRAN TÉLÉPHONE ===== */
+
+/* ===== UNE SEULE RANGÉE « Épisodes » dans la vidéo (pas de doublon en plein écran téléphone) ===== */
+(function () {
+var st = document.createElement('style'); st.id = 'sea-dup-css';
+st.textContent = '.s2-stage:has(>#sep-car)>#sea-mcar{display:none!important}' +
+'.s2-stage>#sep-car>.hd,.s2-stage>#sep-car>.sea-next{display:none!important}';
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN UNE SEULE RANGÉE ===== */
