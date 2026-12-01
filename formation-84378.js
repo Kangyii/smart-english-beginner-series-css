@@ -970,6 +970,7 @@ var CSS =
 '.s2-stage>#se-ep1-pwd .se-p-txt,.s2-stage>#se-ep1-pwd .se-p-form{flex:none}' +
 '.s2-stage>#se-ep1-pwd .se-p-t{font-size:17px}.s2-stage>#se-ep1-pwd .se-p-s{font-size:13px}' +
 '.s2-stage:not(:has(>.s2-start))>#se-ep1-pwd:not(.se-p-keep),.s2-stage:has(.s2-layer.on,.s2-ov.on,.s2-end.on)>#se-ep1-pwd{opacity:0;pointer-events:none}' +
+'#sea-info>#se-ep1-pwd{margin:0 0 18px}' +
 '@media (max-width:600px){#se-ep1-pwd{padding:18px}#se-ep1-pwd .se-p-line{flex-direction:column}#se-ep1-pwd .se-p-ok{min-height:44px}}';
 var EYE = "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>";
 var EYE_OFF = "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 3l18 18'/><path d='M10.6 6.1A10.6 10.6 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.6 6.6A17 17 0 0 0 2 12s3.5 6 10 6a9.8 9.8 0 0 0 5.4-1.6'/><path d='M9.9 9.9a3 3 0 0 0 4.2 4.2'/></svg>";
@@ -995,8 +996,9 @@ com.parentNode.insertBefore(box, com);
 // sur ordi : l'encart est incrusté dans la vidéo (à gauche, centré verticalement, avant le lancement) ; sur mobile : sous la vidéo
 function caser() {
 var st = document.querySelector('.sequence .s2 .s2-stage'), c2 = document.querySelector('.sea-com') || com;
-var ordi = document.documentElement.clientWidth >= 992;
+var ordi = document.documentElement.clientWidth >= 992, inf = document.getElementById('sea-info');
 if (ordi && st) { if (box.parentNode !== st) st.appendChild(box); }
+else if (inf && inf.parentNode !== st) { if (inf.firstChild !== box) inf.insertBefore(box, inf.firstChild); } // mobile : juste sous la vidéo
 else if (c2 && c2.parentNode && box.nextSibling !== c2) c2.parentNode.insertBefore(box, c2);
 }
 caser(); addEventListener('resize', caser);
@@ -1612,3 +1614,17 @@ if (!pre()) document.addEventListener("DOMContentLoaded", pre);
 var s = document.createElement("script"); s.src = SRC; (document.head || document.documentElement).appendChild(s);
 })();
 /* ===== FIN LECTEUR INTERACTIF ===== */
+
+/* ===== A PROPOS DE L'EPISODE lisible sur fond sombre + pas de double pastille verte sur mobile ===== */
+(function () {
+var st = document.createElement('style'); st.id = 'sea-about-css';
+st.textContent =
+'body:has(#sep-head) #sep-about#sep-about{color:rgba(255,255,255,.72)!important}' +
+'body:has(#sep-head) #sep-about h2{color:#fff!important}' +
+'body:has(#sep-head) #sep-about .sea-dup{color:rgba(255,255,255,.82)!important}' +
+'body:has(#sep-head) #sep-about .li,body:has(#sep-head) #sep-about .li span{color:rgba(255,255,255,.72)!important}' +
+'body:has(#sep-head) #sep-about .li b{color:#fff!important}' +
+'@media (max-width:991px){#sep-car#sep-car .tr>a.c.sea-vu .th::after{display:none!important}}';
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN A PROPOS LISIBLE ===== */
