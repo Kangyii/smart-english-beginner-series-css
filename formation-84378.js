@@ -998,7 +998,7 @@ function caser() {
 var st = document.querySelector('.sequence .s2 .s2-stage'), c2 = document.querySelector('.sea-com') || com;
 var ordi = document.documentElement.clientWidth >= 992, inf = document.getElementById('sea-info');
 if (ordi && st && st.getBoundingClientRect().height >= 620) { if (box.parentNode !== st) st.appendChild(box); } // assez de hauteur : dans la vidéo, sinon sous la vidéo
-else if (!ordi && inf && inf.parentNode !== st) { if (inf.firstChild !== box) inf.insertBefore(box, inf.firstChild); } // mobile : juste sous la vidéo
+else if (!ordi && inf && inf.parentNode !== st) { if (inf.lastElementChild !== box) inf.appendChild(box); } // mobile : sous le résumé de l'épisode
 else if (c2 && c2.parentNode && box.nextSibling !== c2) c2.parentNode.insertBefore(box, c2);
 }
 caser(); addEventListener('resize', caser);
@@ -1770,7 +1770,7 @@ var B = '#se-ep1-pwd#se-ep1-pwd';
 var st = document.createElement('style'); st.id = 'sea-pm-css';
 st.textContent = '@media (max-width:991px){' +
 B + '{padding:12px 14px!important;gap:8px!important;border-radius:12px!important}' +
-'#sea-info>' + B + '{margin:0 0 14px!important}' +
+'#sea-info>' + B + '{margin:14px 0 4px!important}' +
 B + ' .se-p-t{font-size:15px!important;margin:0 0 2px!important}' +
 B + ' .se-p-s{font-size:12px!important;line-height:1.35!important}' +
 B + ' .se-p-line{flex-direction:row!important;gap:6px!important}' +
