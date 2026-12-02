@@ -1814,7 +1814,7 @@ st.textContent = '@media (max-width:991px){body:has(#sep-head) .se-tabbar{displa
 (function () {
 document.addEventListener('click', function (e) {
 var b = e.target && e.target.closest && e.target.closest('.s2-card .se-skip'); if (!b) return;
-var r = b.closest('div.s2[id^="sei2-"]'); if (!r || typeof r.__skipPop !== 'function') return;
+var r = b.closest('div.s2[id^="sei2-"]') || document.querySelector('div.s2[id^="sei2-"]'); if (!r || typeof r.__skipPop !== 'function') return;
 e.preventDefault(); e.stopImmediatePropagation(); r.__skipPop();
 }, true);
 })();
