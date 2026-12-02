@@ -943,7 +943,10 @@ donne accès à la page 5069078). Test : ajouter ?se_pwd=1 à l'URL.
 =================================================================== */
 (function () {
 var EP1 = "5012058", PAGE_OK = "5069077", PAGE_GROUPE = "5069078", KEY = "se_welcome_pwd_ok_v2";
-if (!new RegExp("[?&]idpage=" + EP1 + "(&|$)").test(window.location.search)) return;
+// toutes les pages de la formation (plus seulement l'épisode 1), tant que le mot de passe n'est pas créé
+if (/^\/app\//.test(location.pathname) || !/^\/formation\/formation\/84378\//.test(location.pathname)) return;
+var PID = (location.search.match(/[?&]idpage=(\d+)/) || [])[1];
+if (!PID || PID === PAGE_OK || PID === PAGE_GROUPE || PID === "4720248") return;
 var force = /[?&]se_pwd=1/.test(window.location.search);
 if (!force) {
 try { if (localStorage.getItem(KEY)) return; } catch (e) {}
@@ -980,6 +983,8 @@ function aDejaMdp() { return !!PAGE_GROUPE && !!document.querySelector('a[href*=
 function poser() {
 if (document.getElementById("se-ep1-pwd")) return true;
 var com = document.querySelector('.sea-com') || document.querySelector('.box-masonry:has(.comments)');
+var lecteur = !!document.querySelector('.sequence .s2 .s2-stage');
+if (!com && !lecteur) { var seq = document.querySelector('#formation .sequence') || document.querySelector('.sequence'); if (!seq || document.readyState === 'loading') return false; com = { parentNode: { insertBefore: function (el) { seq.appendChild(el); } } }; } // page sans commentaires : en bas du contenu
 if (!com || !com.parentNode) return false;
 if (!force && aDejaMdp()) { try { localStorage.setItem(KEY, "1"); } catch (e) {} return true; }
 if (!document.getElementById("se-ep1-pwd-css")) { var st = document.createElement("style"); st.id = "se-ep1-pwd-css"; st.textContent = CSS; document.head.appendChild(st); }
