@@ -1831,3 +1831,10 @@ st.textContent = "@media (max-width:767px) and (orientation:portrait){.s2-stage:
 (document.head || document.documentElement).appendChild(st);
 })();
 /* ===== FIN fin d'épisode mobile ===== */
+/* ===== FIN DE L'ÉPISODE 5 (page Early Access dans la vidéo) : téléphone vertical ===== */
+(function () {
+var st = document.createElement('style'); st.id = 'sea-end-ea-m';
+st.textContent = "@media (max-width:767px) and (orientation:portrait){.s2 .s2-stage:not(.fs):not(.pfs)>.s2-end.se-ea.on{display:flex!important;flex-direction:column;padding:0!important;background:#fff!important}.s2 .s2-stage:not(.fs):not(.pfs)>.s2-end.se-ea.on .in{position:relative!important;order:1;height:auto!important;flex-wrap:wrap;justify-content:center;gap:10px 12px!important;padding:14px 12px!important;max-width:none!important;width:100%!important}.s2 .s2-stage:not(.fs):not(.pfs)>.s2-end.se-ea.on #sea-rate{flex-wrap:wrap;justify-content:center;gap:8px 12px!important;border:0!important;padding:0!important}.s2 .s2-stage:not(.fs):not(.pfs)>.s2-end.se-ea.on #sea-rate>b{display:block!important;width:100%;text-align:center;white-space:normal!important;font-size:15px!important;color:#fff!important}.s2 .s2-stage:not(.fs):not(.pfs)>.s2-end.se-ea.on #sea-rate .rt-st button{font-size:30px!important}.s2 .s2-stage:not(.fs):not(.pfs)>.s2-end.se-ea.on #sea-rate textarea{display:none!important}.s2 .s2-stage:not(.fs):not(.pfs)>.s2-end.se-ea.on .x-redo{margin:0!important;font-size:13px!important;padding:8px 14px!important}.s2 .s2-stage:not(.fs):not(.pfs)>.s2-end.se-ea.on .se-ea-f{position:relative!important;order:2;inset:auto!important;width:100%!important;height:78vh!important;display:block}}";
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN fin ép. 5 mobile ===== */
