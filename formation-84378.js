@@ -1838,3 +1838,10 @@ st.textContent = "@media (max-width:767px) and (orientation:portrait){.s2 .s2-st
 (document.head || document.documentElement).appendChild(st);
 })();
 /* ===== FIN fin ép. 5 mobile ===== */
+/* ===== FIN D'ÉPISODE (ordi + mobile) : seulement « Qu'as-tu pensé de cet épisode ? » (titre et message masqués, pas supprimés) ; sur ordi / téléphone horizontal « Épisode suivant » à droite, sans chevauchement ===== */
+(function () {
+var st = document.createElement('style'); st.id = 'sea-end-d';
+st.textContent = ".s2 .s2-end .in>h3,.s2 .s2-end .in>img,.s2 .s2-end .in>div:not(#sea-rate){display:none!important}.s2 .s2-stage>.s2-end.on #sea-rate{margin-top:0!important;border-top:0!important;padding-top:0!important}.s2-stage:has(>.s2-end.on)>.sea-pt{opacity:0!important}@media (min-width:768px),(orientation:landscape){.s2-stage:has(>.s2-end.on):has(>#sea-next)>.s2-end.on{justify-content:flex-start!important;padding:24px calc(5% + min(420px,44%) + 28px) 24px 5%!important;overflow-y:auto!important}.s2-stage:has(>.s2-end.on):has(>#sea-next)>.s2-end.on .in{max-width:none!important;width:100%!important;margin:auto 0!important}.s2-stage:has(>.s2-end.on):has(>#sea-next)>.s2-end.on #sea-rate>b{font-size:clamp(18px,2.1vw,24px)!important;margin-bottom:8px!important}.s2-stage:has(>.s2-end.on):has(>#sea-next)>.s2-end.on #sea-rate .rt-st{margin:0 0 10px!important}.s2-stage:has(>.s2-end.on):has(>#sea-next)>.s2-end.on #sea-rate textarea{height:52px!important;min-height:0!important;margin-bottom:10px!important}.s2-stage:has(>.s2-end.on):has(>#sea-next)>.s2-end.on .x-redo{margin-top:12px!important}.s2-stage:has(>.s2-end.on):has(>#sea-next)>#sea-next{left:auto!important;right:5%!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:min(420px,44%)!important;max-width:none!important;box-sizing:border-box}}";
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN fin d'épisode ===== */
