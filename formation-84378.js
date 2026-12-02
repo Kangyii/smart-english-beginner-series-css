@@ -1802,3 +1802,11 @@ var k = 0, iv = setInterval(function () { coller(); if (++k > 30) clearInterval(
 addEventListener('resize', function () { setTimeout(coller, 120); });
 })();
 /* ===== FIN vidéo collée ===== */
+
+/* ===== MOBILE : pas de barre du bas (Accueil / play / Profil) sur les pages épisodes ===== */
+(function () {
+var st = document.createElement('style'); st.id = 'sea-tb-css';
+st.textContent = '@media (max-width:991px){body:has(#sep-head) .se-tabbar{display:none!important}body:has(#sep-head){padding-bottom:0!important}}';
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN barre du bas ===== */
