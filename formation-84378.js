@@ -1763,3 +1763,22 @@ P + ' .tr>a.c .t{display:block!important;font-size:11px!important;line-height:1.
 (document.head || document.documentElement).appendChild(st);
 })();
 /* ===== FIN titres plein écran ===== */
+
+/* ===== MOBILE : encart « Crée ton mot de passe » compact ===== */
+(function () {
+var B = '#se-ep1-pwd#se-ep1-pwd';
+var st = document.createElement('style'); st.id = 'sea-pm-css';
+st.textContent = '@media (max-width:991px){' +
+B + '{padding:12px 14px!important;gap:8px!important;border-radius:12px!important}' +
+'#sea-info>' + B + '{margin:0 0 14px!important}' +
+B + ' .se-p-t{font-size:15px!important;margin:0 0 2px!important}' +
+B + ' .se-p-s{font-size:12px!important;line-height:1.35!important}' +
+B + ' .se-p-line{flex-direction:row!important;gap:6px!important}' +
+B + ' input{padding:9px 38px 9px 12px!important;font-size:16px!important;border-radius:9px!important}' +
+B + ' .se-p-eye{padding:6px!important}' +
+B + ' .se-p-ok{min-height:40px!important;padding:0 14px!important;font-size:13px!important;border-radius:9px!important}' +
+B + ' .se-p-hint{display:none!important}' +
+B + ' .se-p-msg{min-height:0!important;margin-top:4px!important}' + B + ' .se-p-msg:empty{display:none!important}}';
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN encart compact ===== */
