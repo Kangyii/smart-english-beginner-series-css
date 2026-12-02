@@ -987,7 +987,7 @@ var box = document.createElement("div");
 box.id = "se-ep1-pwd";
 box.innerHTML =
 '<div class="se-p-txt"><div class="se-p-t">&#128273; Cr&eacute;e ton mot de passe</div>' +
-'<div class="se-p-s">Pour retrouver Nicolas et ta progression quand tu veux, m&ecirc;me depuis un autre appareil.</div></div>' +
+'<div class="se-p-s">Pour retrouver Nicolas et ta progression quand tu veux.</div></div>' +
 '<div class="se-p-form"><div class="se-p-line"><div class="se-p-row"><input type="password" id="se-p-in" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ton mot de passe" autocomplete="new-password" aria-label="Ton mot de passe"><button type="button" class="se-p-eye" aria-label="Afficher le mot de passe">' + EYE + '</button></div>' +
 '<button type="button" class="se-p-ok">Valider</button></div>' +
 '<div class="se-p-hint">8 caract&egrave;res minimum</div>' +
