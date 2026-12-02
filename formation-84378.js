@@ -1594,7 +1594,7 @@ var k = 0, iv = setInterval(function () { poser(); if (++k > 40) clearInterval(i
 /* ===== LECTEUR INTERACTIF : remplace Kumullus (SCORM masqué, pas supprimé) sur les épisodes 1, 2, 3, 5 et « Dire salut » ===== */
 (function () {
 var MAP = { "5012058": ["j1", "30015013"], "5013531": ["j2", "30419399"], "5013537": ["j3", "30419403"], "5013539": ["j5", "30453888"], "4717925": ["d1", "27723543"] };
-var SRC = "https://cdn.jsdelivr.net/gh/Kangyii/smart-english-beginner-series-css@335a49b73d4abd169e040d9d9228dcd3d4486f5c/sei2-84378.js";
+var SRC = "https://cdn.jsdelivr.net/gh/Kangyii/smart-english-beginner-series-css@1e2728fe6e3efa6e348b9bce0fc6563afd75ce61/sei2-84378.js";
 if (/^\/app\//.test(location.pathname)) return;
 var pid = (location.search.match(/[?&]idpage=(\d+)/) || [])[1], e = pid && MAP[pid];
 if (!e) return;
@@ -1810,3 +1810,12 @@ st.textContent = '@media (max-width:991px){body:has(#sep-head) .se-tabbar{displa
 (document.head || document.documentElement).appendChild(st);
 })();
 /* ===== FIN barre du bas ===== */
+/* ===== CROIX : passe UNE activité de la série (pas toutes) ===== */
+(function () {
+document.addEventListener('click', function (e) {
+var b = e.target && e.target.closest && e.target.closest('.s2-card .se-skip'); if (!b) return;
+var r = b.closest('div.s2[id^="sei2-"]'); if (!r || typeof r.__skipPop !== 'function') return;
+e.preventDefault(); e.stopImmediatePropagation(); r.__skipPop();
+}, true);
+})();
+/* ===== FIN croix ===== */
