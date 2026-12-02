@@ -310,10 +310,14 @@ window.__SEI2__["d1"]={"id":"m1-d1-saluer","titre":"Beginner M1 - D1. Saluer","s
       var exitFs = false;
       var scored = c.pops.filter(function (p) { return p.k === 'mcq' || p.k === 'pairs' || p.k === 'pins'; });
       var idx = 0, score = {};
+      var tok = null;
       function step() {
-        if (idx >= c.pops.length) return done();
+        if (idx >= c.pops.length) { tok = null; return done(); }
         var p = c.pops[idx], lab = scored.length > 1 && scored.indexOf(p) >= 0 ? '<span class="s2-step">' + (scored.indexOf(p) + 1) + '/' + scored.length + '</span>' : '';
-        render(p, lab, function (ok) { if (ok != null && score[idx] == null) score[idx] = ok; idx++; step(); });
+        var my = {}; tok = my;
+        // croix : passe UNE activité (la suivante de la série s'affiche)
+        root.__skipPop = function () { if (tok !== my) return; tok = null; var cv = card.querySelector('video'); if (cv) cv.pause(); send({ interactivite: p.k, type: 'skip', question: plain(p.q || ''), reponse: 'croix', juste: '', premier_essai: '' }); idx++; step(); };
+        render(p, lab, function (ok) { if (tok !== my) return; tok = null; if (ok != null && score[idx] == null) score[idx] = ok; idx++; step(); });
       }
       function done() {
         var n = scored.length, ok = 0; Object.keys(score).forEach(function (k) { if (score[k]) ok++; });
@@ -323,10 +327,10 @@ window.__SEI2__["d1"]={"id":"m1-d1-saluer","titre":"Beginner M1 - D1. Saluer","s
           showCard('<div class="s2-tag">Résultat</div><div class="s2-score">' + ok + '/' + n + '</div>' + (f.text ? '<div class="s2-q">' + f.text + '</div>' : '') + im(f.img, 's2-fimg') +
             '<div class="s2-acts">' + (c.restart && ok < n ? '<button class="s2-ghost x-re">↺ Recommencer</button>' : '') + '<button class="s2-main x-go">Continuer ▶</button></div>');
           var re = card.querySelector('.x-re'); if (re) re.onclick = function () { idx = 0; score = {}; step(); };
-          card.querySelector('.x-go').onclick = finishCue;
+          card.querySelector('.x-go').onclick = finishCue; root.__skipPop = finishCue;
         } else finishCue();
       }
-      function finishCue() { c.done = true; closeCard(); active = null; markers(); if (cur && cur.type === 'chunk') { if (v.currentTime >= cur.e - 0.1) next(); else play(); } }
+      function finishCue() { root.__skipPop = null; c.done = true; closeCard(); active = null; markers(); if (cur && cur.type === 'chunk') { if (v.currentTime >= cur.e - 0.1) next(); else play(); } }
       step();
     }
 
