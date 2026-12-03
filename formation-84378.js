@@ -1849,7 +1849,7 @@ st.textContent = ".s2 .s2-end .in>h3,.s2 .s2-end .in>img,.s2 .s2-end .in>div:not
 (function () {
 if (/^\/app\//.test(location.pathname)) return; // toutes les pages de la formation
 var T = "Qu'as-tu pensé de cet épisode ?";
-function put() { [].forEach.call(document.querySelectorAll('.comments textarea, textarea#message'), function (t) { if (t.getAttribute('placeholder') !== T) t.setAttribute('placeholder', T); }); }
+function put() { [].forEach.call(document.querySelectorAll('#addCommentForm textarea'), function (t) { if (t.getAttribute('placeholder') !== T) t.setAttribute('placeholder', T); }); }
 put(); document.addEventListener('DOMContentLoaded', put); addEventListener('load', put);
 var k = 0, iv = setInterval(function () { put(); if (++k > 40) clearInterval(iv); }, 250);
 })();
@@ -1885,7 +1885,7 @@ P + ' .comment.reply_to .img-circle{width:36px!important;height:36px!important}'
 P + ' .comment .name{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 4px!important;font:15px "DM Sans",sans-serif!important;color:#fff!important}' +
 P + ' .comment .name .sea-nm{font-weight:700;color:#fff}' +
 P + ' .comment .name .date{font:400 13px "DM Sans",sans-serif!important;color:rgba(255,255,255,.5)!important;margin:0!important}' +
-P + ' .comment .name .sea-prof{font:700 11px/1 "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#140a05;background:#FF721F;border-radius:6px;padding:4px 7px}' +
+P + ' .comment .name .sea-prof{font:700 11px/1 "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#FF721F;border-radius:6px;padding:4px 7px}' +
 P + ' .comment .media-body>p{margin:0 0 4px!important;font:15px/1.55 "DM Sans",sans-serif!important;color:rgba(255,255,255,.86)!important;overflow-wrap:anywhere}' +
 P + ' .comment-actions-block{display:flex!important;align-items:center;gap:18px;margin:0!important}' +
 P + ' .comment-actions-block .reply,' + P + ' .comment-actions-block .actions{float:none!important;margin:0!important}' +
@@ -1941,3 +1941,61 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 var k = 0, iv = setInterval(function () { go(); if (++k > 24) clearInterval(iv); }, 500);
 })();
 /* ===== FIN commentaires design A ===== */
+/* ===== COMMENTAIRES — DA complète : survols, focus, cases à cocher, menu « ··· », formulaire de réponse, page de modification (ordi + mobile) ===== */
+(function () {
+var P = 'body:has(#sep-head) .sea-com';
+var css =
+/* liens d'action : plus de pastille orange au survol */
+P + ' .comment-actions-block a,' + P + ' .comment-actions-block a:hover,' + P + ' .comment-actions-block a:focus,' + P + ' .comment-actions-block a:active{background:none!important;box-shadow:none!important;border-radius:6px!important}' +
+P + ' .comment-actions-block a{display:inline-block;padding:6px 0!important;font:700 13px "DM Sans",sans-serif!important;color:rgba(255,255,255,.7)!important;text-decoration:none!important;transition:color .15s}' +
+P + ' .comment-actions-block a:hover{color:#FF8A45!important}' +
+P + ' .comment-show-actions{display:inline-flex!important;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:8px;color:rgba(255,255,255,.55)!important;transition:background .15s,color .15s}' +
+P + ' .comment-show-actions:hover,' + P + ' .open>.comment-show-actions{background:rgba(255,255,255,.08)!important;color:#fff!important}' +
+/* boutons orange : survol / focus cohérents */
+P + ' #addCommentForm button,' + P + ' #ContentReponse .btn-primary{transition:background .15s,transform .15s!important}' +
+P + ' #addCommentForm button:hover,' + P + ' #ContentReponse .btn-primary:hover{background:#FF8A45!important;opacity:1!important;transform:translateY(-1px)!important;box-shadow:0 6px 16px rgba(255,114,31,.25)!important}' +
+P + ' #addCommentForm button:focus,' + P + ' #ContentReponse .btn-primary:focus{background:#FF721F!important}' +
+P + ' button:focus-visible,' + P + ' a:focus-visible,' + P + ' input:focus-visible,' + P + ' .comment-show-actions:focus-visible{outline:2px solid #FFB48A!important;outline-offset:2px!important}' +
+/* cases à cocher (formulaire principal = plugin uniform ; réponse = case native) */
+P + ' .checker,' + P + ' .checker span{width:18px!important;height:18px!important;margin:0!important;padding:0!important;background:none!important}' +
+P + ' .checker span{display:inline-grid!important;place-content:center;box-sizing:border-box;border:1.5px solid rgba(255,255,255,.4)!important;border-radius:5px!important;transition:background .15s,border-color .15s}' +
+P + ' .checker:hover span{border-color:#FF8A45!important}' +
+P + ' .checker span.checked{background:#FF721F!important;border-color:#FF721F!important}' +
+P + ' .checker span.checked::after{content:"";width:9px;height:5px;margin-top:-2px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}' +
+P + ' .checker input{width:18px!important;height:18px!important;margin:0!important;cursor:pointer}' +
+P + ' #ContentReponse input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:0!important;border:1.5px solid rgba(255,255,255,.4);border-radius:5px;background:none;display:inline-grid;place-content:center;cursor:pointer;position:static!important}' +
+P + ' #ContentReponse input[type=checkbox]:hover{border-color:#FF8A45}' +
+P + ' #ContentReponse input[type=checkbox]:checked{background:#FF721F;border-color:#FF721F}' +
+P + ' #ContentReponse input[type=checkbox]:checked::after{content:"";width:9px;height:5px;margin-top:-2px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}' +
+/* menu « ··· » sombre */
+P + ' .comment-dropdown-menu{background:#24160E!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;box-shadow:0 14px 34px rgba(0,0,0,.55)!important;padding:6px!important;min-width:190px!important;margin-top:6px!important}' +
+P + ' .comment-dropdown-menu li{list-style:none;margin:0!important}' + P + ' .comment-dropdown-menu form{margin:0!important}' +
+P + ' .comment-dropdown-menu button,' + P + ' .comment-dropdown-menu a{display:flex!important;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;padding:10px 12px!important;border:0!important;border-radius:8px!important;background:none!important;color:rgba(255,255,255,.85)!important;font:500 14px "DM Sans",sans-serif!important;text-decoration:none!important;white-space:nowrap}' +
+P + ' .comment-dropdown-menu button:hover,' + P + ' .comment-dropdown-menu a:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}' +
+P + ' .comment-dropdown-menu li:last-child button,' + P + ' .comment-dropdown-menu li:last-child a{color:#FF8A7A!important}' +
+P + ' .comment-dropdown-menu .fa{width:14px;text-align:center;opacity:.7}' +
+/* formulaire de réponse : dans le fil, pas en pleine largeur */
+P + ' .comment>#ContentReponse{grid-column:2;margin:12px 0 10px!important;padding:16px!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;box-shadow:none!important;width:auto!important;box-sizing:border-box}' +
+P + ' #addReponseForm{margin:0!important}' + P + ' #addReponseForm .form-group{margin:0 0 12px!important}' +
+P + ' #addReponseForm .control-label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important;padding:0!important}' +
+P + ' #addReponseForm .checkbox{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:0!important;min-height:0!important}' +
+P + ' #addReponseForm .checkbox label{margin:0!important;padding:0!important;font:13px "DM Sans",sans-serif!important;color:rgba(255,255,255,.65)!important;cursor:pointer}' +
+P + ' #addReponseForm .controls:has(#submit-reponse){display:flex!important;flex-wrap:wrap;gap:10px;align-items:center}' +
+P + ' #ContentReponse .btn{border-radius:999px!important;padding:11px 22px!important;min-height:44px;font:700 14px "DM Sans",sans-serif!important;text-transform:none!important;box-shadow:none!important;border:0!important}' +
+P + ' #ContentReponse .btn-primary{background:#FF721F!important;color:#fff!important}' + P + ' #ContentReponse .btn-primary .fa{display:none}' +
+P + ' #ContentReponse .btn-default{background:none!important;border:1px solid rgba(255,255,255,.2)!important;color:rgba(255,255,255,.8)!important}' +
+P + ' #ContentReponse .btn-default:hover{border-color:rgba(255,255,255,.45)!important;color:#fff!important}' +
+/* « Afficher les commentaires suivants » */
+P + ' #shownextelements a{transition:border-color .15s,color .15s}' + P + ' #shownextelements a:hover{border-color:#FF721F!important;color:#fff!important;background:none!important}' +
+/* liens dans le texte d'un commentaire */
+P + ' .comment .media-body>p a{color:#FF8A45!important;text-decoration:underline!important}' +
+'@media (max-width:767px){' + P + ' .comment>#ContentReponse{grid-column:1 / -1;padding:14px!important}' + P + ' #ContentReponse .btn{flex:1 1 auto}}';
+/* page « Modification d'un commentaire » : bouton Valider aux couleurs du site */
+if (/^\/formation\/commentaire\//.test(location.pathname)) css += '.btn:has(.fa-check){border:0!important;border-radius:999px!important;padding:11px 24px!important;background:#FF721F!important;color:#fff!important;font:700 14px "DM Sans",sans-serif!important;box-shadow:none!important}.btn:has(.fa-check):hover{background:#FF8A45!important}.btn:has(.fa-check):focus-visible{outline:2px solid #FFB48A!important;outline-offset:2px}';
+var st = document.createElement('style'); st.id = 'sea-com-b'; st.textContent = css;
+(document.head || document.documentElement).appendChild(st);
+// placeholder du formulaire de réponse
+function ph() { [].forEach.call(document.querySelectorAll('#addReponseForm textarea'), function (t) { if (t.getAttribute('placeholder') !== 'Écris ta réponse…') t.setAttribute('placeholder', 'Écris ta réponse…'); }); }
+document.addEventListener('click', function () { setTimeout(ph, 300); setTimeout(ph, 1200); }, true);
+})();
+/* ===== FIN DA commentaires ===== */
