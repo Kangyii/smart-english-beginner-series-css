@@ -1927,7 +1927,7 @@ var d = n.querySelector('.date'), dt = d ? d.textContent : '';
 var t = n.textContent; if (dt) t = t.slice(0, t.lastIndexOf(dt));
 var nm = nom(t); if (!nm) return;
 n.setAttribute('data-sea', '1');
-n.innerHTML = '<span class="sea-nm">' + esc(nm) + '</span>' + (/^Johan Carrion\b/i.test(nm) ? '<span class="sea-prof">Prof</span>' : '') + (dt ? '<span class="date">' + esc(quand(dt)) + '</span>' : '');
+n.innerHTML = '<span class="sea-nm">' + esc(nm) + '</span>' + (/^Johan Carrion\b/i.test(nm) ? '<span class="sea-prof">Fondateur</span>' : '') + (dt ? '<span class="date">' + esc(quand(dt)) + '</span>' : '');
 });
 [].forEach.call(box.querySelectorAll('.comment>.btn-show-answers:not([data-sea])'), function (b) {
 b.setAttribute('data-sea', '1'); if (/afficher/i.test(b.textContent)) b.click();
