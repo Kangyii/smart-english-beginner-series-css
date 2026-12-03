@@ -1885,7 +1885,7 @@ P + ' .comment.reply_to .img-circle{width:36px!important;height:36px!important}'
 P + ' .comment .name{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 4px!important;font:15px "DM Sans",sans-serif!important;color:#fff!important}' +
 P + ' .comment .name .sea-nm{font-weight:700;color:#fff}' +
 P + ' .comment .name .date{font:400 13px "DM Sans",sans-serif!important;color:rgba(255,255,255,.5)!important;margin:0!important}' +
-P + ' .comment .name .sea-prof{font:700 11px/1 "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#FF721F;border-radius:6px;padding:4px 7px}' +
+P + ' .comment .name .sea-prof{font:700 11px/1 "DM Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff!important;background:#FF721F;border-radius:6px;padding:4px 7px}' +
 P + ' .comment .media-body>p{margin:0 0 4px!important;font:15px/1.55 "DM Sans",sans-serif!important;color:rgba(255,255,255,.86)!important;overflow-wrap:anywhere}' +
 P + ' .comment-actions-block{display:flex!important;align-items:center;gap:18px;margin:0!important}' +
 P + ' .comment-actions-block .reply,' + P + ' .comment-actions-block .actions{float:none!important;margin:0!important}' +
