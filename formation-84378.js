@@ -1859,7 +1859,7 @@ var k = 0, iv = setInterval(function () { put(); if (++k > 40) clearInterval(iv)
 var P = 'body:has(#sep-head) .sea-com';
 var css =
 P + ' .head h4{display:flex!important;align-items:baseline;gap:10px;font:800 28px/1.2 "Bricolage Grotesque",sans-serif!important;color:#fff!important;margin:0!important}' +
-P + ' .head h4 .fa{display:none!important}' + P + ' .head h4 .sea-cn{color:#FF721F}' +
+P + ' .head h4 .fa{display:none!important}' + P + ' .head h4 .sea-cn{color:#FF721F!important}' +
 P + ' .comments>.media:has(#addCommentForm){display:flex!important;gap:16px;align-items:flex-start;margin:22px 0 30px!important;padding:0!important;background:none!important;border:0!important;overflow:visible!important}' +
 P + ' .comments>.media:has(#addCommentForm)>.media-left{padding:0!important;flex:none}' +
 P + ' .comments>.media:has(#addCommentForm)>.media-body{padding:0!important;margin:0!important;flex:1;min-width:0;width:auto!important;overflow:visible!important}' +
