@@ -1999,3 +1999,20 @@ function ph() { [].forEach.call(document.querySelectorAll('#addReponseForm texta
 document.addEventListener('click', function () { setTimeout(ph, 300); setTimeout(ph, 1200); }, true);
 })();
 /* ===== FIN DA commentaires ===== */
+/* ===== COMMENTAIRES : « Répondre » / « Modifier » / « ··· » en vrais boutons (ordi + mobile) ===== */
+(function () {
+var P = 'body:has(#sep-head) .sea-com', A = P + ' .comment-actions-block a.reply.btn-link';
+var css =
+P + ' .comment-actions-block{flex-wrap:wrap;gap:8px!important;margin-top:6px!important}' +
+P + ' .comment-actions-block div.reply{display:flex!important;flex-wrap:nowrap;gap:8px}' +
+A + '{display:inline-flex!important;align-items:center;gap:7px;box-sizing:border-box;min-height:34px;padding:7px 14px!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:999px!important;background:rgba(255,255,255,.04)!important;color:rgba(255,255,255,.88)!important;font:700 13px/1 "DM Sans",sans-serif!important;text-decoration:none!important;transition:border-color .15s,background .15s,color .15s}' +
+A + ':hover,' + A + ':focus{border-color:#FF721F!important;background:rgba(255,114,31,.14)!important;color:#fff!important}' +
+A + ' i.fa{display:inline-block!important;margin:0!important;font-size:12px!important;color:#FF8A45!important;width:auto!important}' +
+A + ' i.fa-caret-right::before{content:"\\f112"}' +
+P + ' .comment-actions-block .comment-show-actions{box-sizing:border-box;width:34px;min-width:34px;height:34px;padding:0!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:50%!important;background:rgba(255,255,255,.04)!important;font-weight:700;letter-spacing:1px}' +
+P + ' .comment-actions-block .comment-show-actions:hover,' + P + ' .comment-actions-block .open>.comment-show-actions{border-color:#FF721F!important;background:rgba(255,114,31,.14)!important;color:#fff!important}' +
+'@media (max-width:767px){' + A + '{min-height:40px;padding:9px 13px!important}' + P + ' .comment-actions-block .comment-show-actions{width:40px;min-width:40px;height:40px}}';
+var st = document.createElement('style'); st.id = 'sea-com-c'; st.textContent = css;
+(document.head || document.documentElement).appendChild(st);
+})();
+/* ===== FIN boutons commentaires ===== */
