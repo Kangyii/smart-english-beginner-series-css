@@ -1845,3 +1845,12 @@ st.textContent = ".s2 .s2-end .in>h3,.s2 .s2-end .in>img,.s2 .s2-end .in>div:not
 (document.head || document.documentElement).appendChild(st);
 })();
 /* ===== FIN fin d'épisode ===== */
+/* ===== COMMENTAIRES (mini-série) : texte d'invitation dans la zone de commentaire ===== */
+(function () {
+if (!/[?&]idmodule=897263(&|$)/.test(location.search)) return;
+var T = "Qu'as-tu pensé de cet épisode ? N'hésite pas s'il y a des choses que tu n'as pas comprises !";
+function put() { [].forEach.call(document.querySelectorAll('.comments textarea, textarea#message'), function (t) { if (t.getAttribute('placeholder') !== T) t.setAttribute('placeholder', T); }); }
+put(); document.addEventListener('DOMContentLoaded', put); addEventListener('load', put);
+var k = 0, iv = setInterval(function () { put(); if (++k > 40) clearInterval(iv); }, 250);
+})();
+/* ===== FIN texte commentaires ===== */
